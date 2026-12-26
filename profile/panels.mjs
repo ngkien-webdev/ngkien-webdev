@@ -68,7 +68,7 @@ export function about(entries, theme) {
       ${note(index === 0 ? 382 : 185, y + 7, label, theme.text, 22)}
       <text x="1246" y="${y + 7}" text-anchor="end" fill="${theme.secondary}" font-size="20">${escapeXml(date)}</text></g>`;
   }).join('');
-  const empty = newest.length ? '' : note(36, 110, 'No entries configured.', theme.secondary);
+  const empty = newest.length ? '' : note(36, 110, 'Chưa có mục nào.', theme.secondary);
   return { width: 1280, height, body: title('git log --graph', theme) + trunk + rows + empty,
     css: '.branch{animation:branch 12s ease infinite}@keyframes branch{0%{stroke-dasharray:0 1}15%,88%{stroke-dasharray:1 0}97%,100%{stroke-dasharray:0 1}}' };
 }
@@ -86,7 +86,7 @@ export function stack(tools, theme) {
     </g>`;
   }).join('');
   return { width: 1280, height: 85 + 154 * Math.max(1, Math.ceil(items.length / 8)),
-    body: title('Stack', theme) + body,
+    body: title('Công nghệ', theme) + body,
     css: '.flip{animation:flip 12s var(--delay) both infinite}@keyframes flip{0%{opacity:0;transform:scaleX(.08)}11%,87%{opacity:1;transform:scaleX(1)}94%,100%{opacity:0;transform:scaleX(.08)}}' };
 }
 
@@ -94,7 +94,7 @@ const languageColor = { JavaScript: '#d6a900', TypeScript: '#3178C6', HTML: '#e3
 
 export function projectsHeading(theme) {
   return { width: 1280, height: 76,
-    body: title('Selected projects', theme) + [0, 1, 2, 3].map((index) =>
+    body: title('Dự án nổi bật', theme) + [0, 1, 2, 3].map((index) =>
       box(1153 + 24 * index, 28, 16, 16, theme.levels[index + 1], 3, event(index))).join('') };
 }
 
@@ -123,12 +123,30 @@ export function link(item, theme) {
     <g ${event(1)}>${box(18, 20, 46, 46, theme.levels[0], 7)}
     ${logo(item.icon, 29, 31, 24, item.url ? theme.accent : theme.secondary)}
     ${note(78, item.url ? 51 : 40, item.name, theme.text, 21, 650)}
-    ${item.url ? logo('arrow', 253, 32, 19, theme.accent) : note(78, 61, 'Not configured', theme.secondary, 13)}</g>` };
+    ${item.url ? logo('arrow', 253, 32, 19, theme.accent) : note(78, 61, 'Chưa có liên kết', theme.secondary, 13)}</g>` };
+}
+
+export function portfolioButton({ label }, theme) {
+  const ink = '#0D2A42';
+  const [text = ''] = wrap(label, 22, 1);
+  const fontSize = Math.min(39, Math.floor(700 / Math.max(1, length(text))));
+  const tiles = [0, 1, 2, 3].map((index) => box(
+    39 + (index % 2) * 21, 44 + Math.floor(index / 2) * 21, 16, 16, '#183F60', 3, event(index),
+  )).join('');
+  return { width: 630, height: 124, body: `
+    <defs><linearGradient id="portfolio-fill">
+      <stop stop-color="${theme.accent}"/><stop offset="1" stop-color="#71C3F5"/>
+    </linearGradient></defs>
+    ${box(5, 5, 620, 114, 'url(#portfolio-fill)', 16)}
+    ${tiles}
+    ${note(106, 62 + fontSize * 0.34, text, ink, fontSize, 750)}
+    ${box(521, 31, 62, 62, ink, 12)}
+    ${logo('arrow', 537, 47, 30, '#E6F8FF')}` };
 }
 
 export function footer(theme) {
   const cells = Array.from({ length: 36 }, (_, index) => box(32 + index * 33, 59, 25, 25,
     theme.levels[Math.min(4, 1 + Math.floor(index / 9))], 4, event(index))).join('');
   return { width: 1280, height: 139, body: title('$ git push origin main', theme) + cells
-    + `<g ${event(39)}>${box(33, 104, 10, 10, theme.accent)}${note(55, 116, 'Everything up-to-date', theme.secondary, 19, 600)}</g>` };
+    + `<g ${event(39)}>${box(33, 104, 10, 10, theme.accent)}${note(55, 116, 'Đã đồng bộ', theme.secondary, 19, 600)}</g>` };
 }

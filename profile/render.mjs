@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import subsetFont from 'subset-font';
 import { header } from './header.mjs';
 import { stats, languages, streak, sampleData } from './metrics.mjs';
-import { about, stack, projectsHeading, project, link, footer, escapeXml } from './panels.mjs';
+import { about, stack, projectsHeading, project, link, portfolioButton, footer, escapeXml } from './panels.mjs';
 
 const themes = {
   light: {
@@ -119,18 +119,19 @@ function picture({ id, alt, width, url }) {
 const config = JSON.parse(await readFile(new URL('config.json', profile), 'utf8'));
 const data = await getData(config.username);
 config.username ||= data.username;
-const sample = data.sample ? ' (sample data)' : '';
+const sample = data.sample ? ' (dữ liệu mẫu)' : '';
 const card = (id, alt, draw, width = 100, url = null) => ({ id, alt, draw, width, url });
 const rows = [
   [card('header', [config.name, config.role, config.location, config.photo?.alt].filter(Boolean).join(' | '), (theme) => header(config, theme, theme.mode))],
-  [card('about', 'About | git log: ' + config.about.map(({ message, date }) => `${message} (${date})`).join(' | '), (theme) => about(config.about, theme))],
-  [card('stack', 'Stack | ' + config.stack.map(({ name }) => name).join(', '), (theme) => stack(config.stack, theme))],
+  ...(config.portfolio?.url ? [[card('portfolio', config.portfolio.label, (theme) => portfolioButton(config.portfolio, theme), 49, config.portfolio.url)]] : []),
+  [card('about', 'Giới thiệu | git log: ' + config.about.map(({ message, date }) => `${message} (${date})`).join(' | '), (theme) => about(config.about, theme))],
+  [card('stack', 'Công nghệ | ' + config.stack.map(({ name }) => name).join(', '), (theme) => stack(config.stack, theme))],
   [
-    card('stats', 'GitHub totals for commits, pull requests, issues, stars and repositories' + sample, (theme) => stats(data, theme), 49),
-    card('languages', 'Repository language breakdown by source bytes' + sample, (theme) => languages(data, theme), 49),
+    card('stats', 'Thống kê GitHub về commit, PR, issue, sao và kho mã' + sample, (theme) => stats(data, theme), 49),
+    card('languages', 'Tỷ lệ ngôn ngữ theo dung lượng mã nguồn' + sample, (theme) => languages(data, theme), 49),
   ],
-  [card('streak', 'Year of GitHub contributions, current streak and longest streak' + sample, (theme) => streak(data, theme))],
-  [card('projects', 'Selected projects', projectsHeading)],
+  [card('streak', 'Lịch đóng góp GitHub, chuỗi hiện tại và chuỗi dài nhất' + sample, (theme) => streak(data, theme))],
+  [card('projects', 'Dự án nổi bật', projectsHeading)],
 ];
 
 for (let index = 0; index < config.projects.length; index += 2) {
@@ -146,7 +147,7 @@ for (let index = 0; index < activeLinks.length; index += 4) {
   rows.push(activeLinks.slice(index, index + 4).map((item, offset) =>
     card(`link-${index + offset + 1}`, item.name, (theme) => link(item, theme), 23, item.url)));
 }
-rows.push([card('footer', 'git push origin main | Everything up-to-date', footer)]);
+rows.push([card('footer', 'git push origin main | Đã đồng bộ', footer)]);
 
 await mkdir(cards, { recursive: true });
 const written = new Set();
@@ -160,7 +161,7 @@ for (const spec of rows.flat()) {
   }));
 }
 for (const file of await readdir(cards)) {
-  if (/^(?:project|link)-\d+-(?:light|dark)\.svg$/u.test(file) && !written.has(file)) {
+  if (/^(?:(?:project|link)-\d+|portfolio)-(?:light|dark)\.svg$/u.test(file) && !written.has(file)) {
     await unlink(new URL(file, cards));
   }
 }

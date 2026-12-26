@@ -1,20 +1,24 @@
 {
   "username": "ngkien-webdev",
   "name": "Ngọc Kiên",
-  "role": "Web developer building AI apps and dashboards",
-  "location": "Vietnam",
+  "role": "Lập trình web · Ứng dụng AI và dashboard",
+  "location": "Việt Nam",
+  "portfolio": {
+    "label": "Xem portfolio",
+    "url": "https://ngkien-webdev.github.io/"
+  },
   "photo": {
     "path": "profile/avatar.jpg",
     "crop": null,
     "preserveBackground": true,
     "gridSize": 64,
-    "alt": "Blue pixel art showing Ngọc Kiên presenting to an audience beside a projection screen"
+    "alt": "Ngọc Kiên thuyết trình cạnh màn chiếu trước khán giả, minh họa chibi bằng ô vuông xanh"
   },
   "about": [
-    { "message": "build: investigate scam messages with Ghép Mảnh", "date": "2026-12-01" },
-    { "message": "feat: ship the Shadow Wolf guild dashboard", "date": "2026-11-18" },
-    { "message": "ship: create a student records dashboard for HUIT", "date": "2026-09-10" },
-    { "message": "init: join GitHub", "date": "2022-07-14" }
+    { "message": "build: phát triển Ghép Mảnh để điều tra lừa đảo", "date": "2026-12-01" },
+    { "message": "feat: ra mắt bảng xếp hạng bang hội Shadow Wolf", "date": "2026-11-18" },
+    { "message": "ship: tạo trang duyệt hồ sơ sinh viên HUIT", "date": "2026-09-10" },
+    { "message": "init: tham gia GitHub", "date": "2022-07-14" }
   ],
   "stack": [
     { "name": "TypeScript", "icon": "typescript" },
@@ -38,28 +42,28 @@
     {
       "name": "momoapp",
       "url": "https://github.com/ngkien-webdev/momoapp",
-      "description": "Ghép Mảnh investigates financial scam messages in Vietnam.",
+      "description": "Ghép Mảnh hỗ trợ điều tra tin nhắn lừa đảo tài chính.",
       "language": "TypeScript",
-      "tags": ["AI", "Next.js", "Privacy"]
+      "tags": ["AI", "Next.js", "Bảo mật"]
     },
     {
       "name": "Shadow-Wolf",
       "url": "https://github.com/ngkien-webdev/Shadow-Wolf",
-      "description": "A guild dashboard for rankings and roster management.",
+      "description": "Bảng xếp hạng và công cụ quản lý đội hình bang hội.",
       "language": "HTML",
-      "tags": ["Dashboard", "Gaming"]
+      "tags": ["Dashboard", "Trò chơi"]
     },
     {
       "name": "quan-tri-huit",
       "url": "https://github.com/ngkien-webdev/quan-tri-huit",
-      "description": "A dashboard for reviewing student record submissions at HUIT.",
+      "description": "Trang theo dõi và duyệt hồ sơ sinh viên gửi về HUIT.",
       "language": "HTML",
-      "tags": ["Dashboard", "Education"]
+      "tags": ["Dashboard", "Giáo dục"]
     },
     {
       "name": "dynamic-qr-server",
       "url": "https://github.com/ngkien-webdev/dynamic-qr-server",
-      "description": "A lightweight Flask server for dynamic QR codes.",
+      "description": "Máy chủ Flask gọn nhẹ để xử lý mã QR động.",
       "language": "Python",
       "tags": ["Flask", "QR"]
     }

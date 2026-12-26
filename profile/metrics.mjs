@@ -1,6 +1,5 @@
 const dayMilliseconds = 86_400_000;
-const numberFormatter = new Intl.NumberFormat('en-US');
-const monthFormatter = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' });
+const numberFormatter = new Intl.NumberFormat('vi-VN');
 const blockAnimation = `
   .block { animation: block-in 12s var(--delay, 0s) both infinite; }
   @keyframes block-in {
@@ -40,23 +39,23 @@ function heading(title, width, theme, sample) {
   if (!sample) return titleText;
   return titleText
     + `<rect x="${width - 143}" y="20" width="111" height="28" rx="4" fill="${theme.levels[0]}" stroke="${theme.border}"/>`
-    + label(width - 87.5, 38, 'Sample data', 12, theme.secondary, 'text-anchor="middle"');
+    + label(width - 87.5, 38, 'Dữ liệu mẫu', 12, theme.secondary, 'text-anchor="middle"');
 }
 
 export function stats(data, theme) {
   const width = 630;
   const height = 335;
   const entries = [
-    ['Commits', data.totals.commits],
+    ['Commit', data.totals.commits],
     ['PRs', data.totals.pullRequests],
-    ['Issues', data.totals.issues],
-    ['Stars', data.totals.stars],
-    ['Repos', data.totals.repos],
+    ['Issue', data.totals.issues],
+    ['Sao', data.totals.stars],
+    ['Kho mã', data.totals.repos],
   ];
   const scale = Math.log1p(Math.max(1, ...entries.map(([, value]) => value)));
   const body = [
-    heading('GitHub stats', width, theme, data.sample),
-    label(32, 69, 'Log scale', 13, theme.secondary),
+    heading('Thống kê GitHub', width, theme, data.sample),
+    label(32, 69, 'Thang logarit', 13, theme.secondary),
     `<path d="M32 274H598" stroke="${theme.border}"/>`,
   ];
 
@@ -90,7 +89,7 @@ function languageShares(input) {
 
   const visible = ordered.slice(0, ordered.length > 7 ? 6 : 7);
   if (ordered.length > 7) {
-    visible.push({ name: 'Other', bytes: ordered.slice(6).reduce((sum, language) => sum + language.bytes, 0) });
+    visible.push({ name: 'Khác', bytes: ordered.slice(6).reduce((sum, language) => sum + language.bytes, 0) });
   }
   const shares = visible.map(({ name, bytes }) => {
     const percentage = 100 * bytes / total;
@@ -109,7 +108,7 @@ export function languages(data, theme) {
   const palette = theme.mode === 'dark'
     ? ['#53CCFF', '#5485F5', '#87E3F8', '#9AA9FD', '#239DBA', '#C6E5FC', '#B492F2']
     : ['#5FCCFF', '#6996F5', '#9DE8FA', '#A8B4FF', '#3DAFC6', '#D0EAFF', '#BFA8F1'];
-  const body = [heading('Languages', width, theme, data.sample)];
+  const body = [heading('Ngôn ngữ', width, theme, data.sample)];
   const grid = shares.flatMap((share, index) => Array(share.cells).fill(palette[index]));
 
   for (let index = 0; index < 100; index += 1) {
@@ -119,9 +118,9 @@ export function languages(data, theme) {
     if (grid[index]) body.push(square(x, y, 18, grid[index], animated('pixel', index * 0.012)));
   }
 
-  body.push(label(32, 312, '1 square = 1%', 12, theme.secondary));
+  body.push(label(32, 312, '1 ô vuông = 1%', 12, theme.secondary));
   if (shares.length === 0) {
-    body.push(label(292, 120, 'No language data', 16, theme.secondary));
+    body.push(label(292, 120, 'Chưa có dữ liệu ngôn ngữ', 16, theme.secondary));
   }
   shares.forEach(({ name, cells }, index) => {
     const y = 81 + index * 30;
@@ -139,7 +138,7 @@ export function languages(data, theme) {
 }
 
 function monthLabel(date) {
-  return monthFormatter.format(new Date(date));
+  return `T${Number(date.slice(5, 7))}`;
 }
 
 function streaksFor(days) {
@@ -179,11 +178,11 @@ export function streak(data, theme) {
   const highlights = new Map(longest.map(({ date }, index) => [date, index]));
   const highlightSpacing = Math.min(0.07, 1.35 / Math.max(longest.length, 1));
   const body = [
-    heading('Contribution streak', width, theme, data.sample),
+    heading('Lịch đóng góp GitHub', width, theme, data.sample),
     `<path d="M929 73V251" stroke="${theme.border}"/>`,
   ];
 
-  if (days.length === 0) body.push(label(32, 132, 'No contribution days available', 17, theme.secondary));
+  if (days.length === 0) body.push(label(32, 132, 'Chưa có dữ liệu đóng góp', 17, theme.secondary));
   let previousMonth;
   let monthColumn = -4;
   days.forEach((day) => {
@@ -197,7 +196,7 @@ export function streak(data, theme) {
       previousMonth = month;
       monthColumn = column;
     }
-    const title = `${day.date} · ${day.count} ${day.count === 1 ? 'contribution' : 'contributions'}`;
+    const title = `${day.date} · ${numberFormatter.format(day.count)} đóng góp`;
     const level = theme.levels[day.level] ?? theme.levels[0];
     body.push(`<g><title>${escapeText(title)}</title>`
       + square(x, y, 13, theme.levels[0])
@@ -209,16 +208,16 @@ export function streak(data, theme) {
     }
   });
 
-  body.push(label(32, 238, 'Less', 12, theme.secondary));
+  body.push(label(32, 238, 'Ít', 12, theme.secondary));
   theme.levels.forEach((color, index) => body.push(square(69 + index * 16, 227, 13, color)));
-  body.push(label(156, 238, 'More', 12, theme.secondary));
+  body.push(label(156, 238, 'Nhiều', 12, theme.secondary));
   body.push(square(224, 227, 13, theme.levels[2], `stroke="${theme.accent}" stroke-width="1.5"`));
-  body.push(label(245, 238, 'Longest streak', 12, theme.secondary));
+  body.push(label(245, 238, 'Chuỗi dài nhất', 12, theme.secondary));
 
   const totals = [
-    ['Total contributions', numberFormatter.format(data.totals.contributions), days],
-    ['Current streak', `${current.length} ${current.length === 1 ? 'day' : 'days'}`, current],
-    ['Longest streak', `${longest.length} ${longest.length === 1 ? 'day' : 'days'}`, longest],
+    ['Tổng đóng góp', numberFormatter.format(data.totals.contributions), days],
+    ['Chuỗi hiện tại', `${numberFormatter.format(current.length)} ngày`, current],
+    ['Chuỗi dài nhất', `${numberFormatter.format(longest.length)} ngày`, longest],
   ];
   totals.forEach(([title, value, range], index) => {
     const y = 93 + index * 63;
