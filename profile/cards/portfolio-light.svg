@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="124" viewBox="0 0 630 124" role="img" aria-labelledby="card-title">
+<title id="card-title">Xem portfolio</title>
+<style><![CDATA[
+
+
+
+
+
+@font-face{font-family:ProfileMono;font-weight:100 800;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+20,U+58,U+65,U+66,U+69,U+6c,U+6d,U+6f,U+70,U+72,U+74}
+
+text{font-family:ProfileMono,'JetBrains Mono',monospace}
+.pop{animation:pop 12s var(--delay,0s) both infinite}
+@keyframes pop{0%{opacity:0;transform:translateY(5px)}8%,86%{opacity:1;transform:translateY(0)}94%,100%{opacity:0;transform:translateY(4px)}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+]]></style>
+<defs>
+  <radialGradient id="card-surface" cx="68%" cy="0%" r="96%">
+    <stop stop-color="#1C3550"/>
+    <stop offset="1" stop-color="#13253B"/>
+  </radialGradient>
+</defs>
+<rect x="1" y="1" width="628" height="122" rx="20" fill="url(#card-surface)" stroke="#355773" stroke-width="2"/>
+
+    <defs><linearGradient id="portfolio-fill">
+      <stop stop-color="#9CDDFF"/><stop offset="1" stop-color="#71C3F5"/>
+    </linearGradient></defs>
+    <rect x="5" y="5" width="620" height="114" rx="16" fill="url(#portfolio-fill)" />
+    <rect x="39" y="44" width="16" height="16" rx="3" fill="#183F60" class="pop" style="--delay:0.000s"/><rect x="60" y="44" width="16" height="16" rx="3" fill="#183F60" class="pop" style="--delay:0.055s"/><rect x="39" y="65" width="16" height="16" rx="3" fill="#183F60" class="pop" style="--delay:0.110s"/><rect x="60" y="65" width="16" height="16" rx="3" fill="#183F60" class="pop" style="--delay:0.165s"/>
+    <text x="106" y="75.26" fill="#0D2A42" font-size="39" font-weight="750">Xem portfolio</text>
+    <rect x="521" y="31" width="62" height="62" rx="12" fill="#0D2A42" />
+    <svg x="537" y="47" width="30" height="30" viewBox="0 0 24 24"><g fill="none" stroke="#E6F8FF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M9 5h10v10"/></g></svg>
+</svg>
