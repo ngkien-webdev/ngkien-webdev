@@ -14,22 +14,28 @@ text{font-family:ProfileMono,'JetBrains Mono',monospace}
 .branch{animation:branch 12s ease infinite}@keyframes branch{0%{stroke-dasharray:0 1}15%,88%{stroke-dasharray:1 0}97%,100%{stroke-dasharray:0 1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 ]]></style>
-<rect x="1" y="1" width="1278" height="312" rx="17" fill="#0C1A2B" stroke="#284865" stroke-width="2"/>
-<text x="32" y="43" fill="#EAF5FF" font-size="24" font-weight="600">git log --graph</text><path class="branch" d="M49 105v165" fill="none" stroke="#286CA1" stroke-width="3" pathLength="1"/><g class="pop" style="--delay:0.000s"><rect x="42" y="98" width="14" height="14" rx="3" fill="#8BD6FF" />
-      <text x="76" y="112" fill="#8BD6FF" font-size="21" font-weight="650">fea4962</text>
-      <text x="185" y="112" fill="#8BD6FF" font-size="20" font-weight="600">(HEAD -&gt; main)</text>
+<defs>
+  <radialGradient id="card-surface" cx="68%" cy="0%" r="96%">
+    <stop stop-color="#142840"/>
+    <stop offset="1" stop-color="#0C192A"/>
+  </radialGradient>
+</defs>
+<rect x="1" y="1" width="1278" height="312" rx="20" fill="url(#card-surface)" stroke="#294660" stroke-width="2"/>
+<text x="32" y="43" fill="#EAF5FF" font-size="24" font-weight="600">git log --graph</text><path class="branch" d="M49 105v165" fill="none" stroke="#2C719F" stroke-width="3" pathLength="1"/><g class="pop" style="--delay:0.000s"><rect x="42" y="98" width="14" height="14" rx="3" fill="#90D8FF" />
+      <text x="76" y="112" fill="#90D8FF" font-size="21" font-weight="650">fea4962</text>
+      <text x="185" y="112" fill="#90D8FF" font-size="20" font-weight="600">(HEAD -&gt; main)</text>
       <text x="382" y="112" fill="#EAF5FF" font-size="22" font-weight="400">build: investigate scam messages with Ghép Mảnh</text>
-      <text x="1246" y="112" text-anchor="end" fill="#A5BDD4" font-size="20">2026-12-01</text></g><g class="pop" style="--delay:0.165s"><rect x="42" y="153" width="14" height="14" rx="3" fill="#399BDD" />
-      <text x="76" y="167" fill="#8BD6FF" font-size="21" font-weight="650">a9666a4</text>
+      <text x="1246" y="112" text-anchor="end" fill="#A7C1D9" font-size="20">2026-12-01</text></g><g class="pop" style="--delay:0.165s"><rect x="42" y="153" width="14" height="14" rx="3" fill="#459ED2" />
+      <text x="76" y="167" fill="#90D8FF" font-size="21" font-weight="650">a9666a4</text>
 
       <text x="185" y="167" fill="#EAF5FF" font-size="22" font-weight="400">feat: ship the Shadow Wolf guild dashboard</text>
-      <text x="1246" y="167" text-anchor="end" fill="#A5BDD4" font-size="20">2026-11-18</text></g><g class="pop" style="--delay:0.330s"><rect x="42" y="208" width="14" height="14" rx="3" fill="#399BDD" />
-      <text x="76" y="222" fill="#8BD6FF" font-size="21" font-weight="650">1f174c9</text>
+      <text x="1246" y="167" text-anchor="end" fill="#A7C1D9" font-size="20">2026-11-18</text></g><g class="pop" style="--delay:0.330s"><rect x="42" y="208" width="14" height="14" rx="3" fill="#459ED2" />
+      <text x="76" y="222" fill="#90D8FF" font-size="21" font-weight="650">1f174c9</text>
 
       <text x="185" y="222" fill="#EAF5FF" font-size="22" font-weight="400">ship: create a student records dashboard for HUIT</text>
-      <text x="1246" y="222" text-anchor="end" fill="#A5BDD4" font-size="20">2026-09-10</text></g><g class="pop" style="--delay:0.495s"><rect x="42" y="263" width="14" height="14" rx="3" fill="#399BDD" />
-      <text x="76" y="277" fill="#8BD6FF" font-size="21" font-weight="650">645d84a</text>
+      <text x="1246" y="222" text-anchor="end" fill="#A7C1D9" font-size="20">2026-09-10</text></g><g class="pop" style="--delay:0.495s"><rect x="42" y="263" width="14" height="14" rx="3" fill="#459ED2" />
+      <text x="76" y="277" fill="#90D8FF" font-size="21" font-weight="650">645d84a</text>
 
       <text x="185" y="277" fill="#EAF5FF" font-size="22" font-weight="400">init: join GitHub</text>
-      <text x="1246" y="277" text-anchor="end" fill="#A5BDD4" font-size="20">2022-07-14</text></g>
+      <text x="1246" y="277" text-anchor="end" fill="#A7C1D9" font-size="20">2022-07-14</text></g>
 </svg>

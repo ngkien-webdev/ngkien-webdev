@@ -14,6 +14,12 @@ text{font-family:ProfileMono,'JetBrains Mono',monospace}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 ]]></style>
-<rect x="1" y="1" width="1278" height="74" rx="17" fill="#F1F8FF" stroke="#BCD6EF" stroke-width="2"/>
-<text x="32" y="43" fill="#112B47" font-size="24" font-weight="600">Selected projects</text><rect x="1153" y="28" width="16" height="16" rx="3" fill="#B8DEFA" class="pop" style="--delay:0.000s"/><rect x="1177" y="28" width="16" height="16" rx="3" fill="#76BFF1" class="pop" style="--delay:0.055s"/><rect x="1201" y="28" width="16" height="16" rx="3" fill="#228BD1" class="pop" style="--delay:0.110s"/><rect x="1225" y="28" width="16" height="16" rx="3" fill="#075487" class="pop" style="--delay:0.165s"/>
+<defs>
+  <radialGradient id="card-surface" cx="68%" cy="0%" r="96%">
+    <stop stop-color="#1C3550"/>
+    <stop offset="1" stop-color="#13253B"/>
+  </radialGradient>
+</defs>
+<rect x="1" y="1" width="1278" height="74" rx="20" fill="url(#card-surface)" stroke="#355773" stroke-width="2"/>
+<text x="32" y="43" fill="#F0F8FF" font-size="24" font-weight="600">Selected projects</text><rect x="1153" y="28" width="16" height="16" rx="3" fill="#285678" class="pop" style="--delay:0.000s"/><rect x="1177" y="28" width="16" height="16" rx="3" fill="#367DA9" class="pop" style="--delay:0.055s"/><rect x="1201" y="28" width="16" height="16" rx="3" fill="#4EA6D8" class="pop" style="--delay:0.110s"/><rect x="1225" y="28" width="16" height="16" rx="3" fill="#9CDDFF" class="pop" style="--delay:0.165s"/>
 </svg>

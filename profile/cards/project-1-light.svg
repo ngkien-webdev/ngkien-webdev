@@ -14,14 +14,20 @@ text{font-family:ProfileMono,'JetBrains Mono',monospace}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 ]]></style>
-<rect x="1" y="1" width="628" height="230" rx="17" fill="#F1F8FF" stroke="#BCD6EF" stroke-width="2"/>
+<defs>
+  <radialGradient id="card-surface" cx="68%" cy="0%" r="96%">
+    <stop stop-color="#1C3550"/>
+    <stop offset="1" stop-color="#13253B"/>
+  </radialGradient>
+</defs>
+<rect x="1" y="1" width="628" height="230" rx="20" fill="url(#card-surface)" stroke="#355773" stroke-width="2"/>
 
-    <g class="pop" style="--delay:0.000s"><rect x="32" y="28" width="42" height="42" rx="7" fill="#E0EEFA" /><svg x="41" y="37" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="#075C96" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zm0 14h14 M8 7h5"/></g></svg>
-      <text x="91" y="57" fill="#112B47" font-size="25" font-weight="650">momoapp</text><svg x="561" y="38" width="26" height="26" viewBox="0 0 24 24"><g fill="none" stroke="#075C96" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M9 5h10v10"/></g></svg></g>
-    <g class="pop" style="--delay:0.165s"><text x="32" y="105" fill="#405D7A" font-size="21" font-weight="400">Ghép Mảnh investigates financial scam</text><text x="32" y="130" fill="#405D7A" font-size="21" font-weight="400">messages in Vietnam.</text></g>
+    <g class="pop" style="--delay:0.000s"><rect x="32" y="28" width="42" height="42" rx="7" fill="#1C344E" /><svg x="41" y="37" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="#9CDDFF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zm0 14h14 M8 7h5"/></g></svg>
+      <text x="91" y="57" fill="#F0F8FF" font-size="25" font-weight="650">momoapp</text><svg x="561" y="38" width="26" height="26" viewBox="0 0 24 24"><g fill="none" stroke="#9CDDFF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M9 5h10v10"/></g></svg></g>
+    <g class="pop" style="--delay:0.165s"><text x="32" y="105" fill="#B6CDE2" font-size="21" font-weight="400">Ghép Mảnh investigates financial scam</text><text x="32" y="130" fill="#B6CDE2" font-size="21" font-weight="400">messages in Vietnam.</text></g>
     <g class="pop" style="--delay:0.330s"><rect x="34" y="144" width="11" height="11" rx="3" fill="#3178C6" />
-      <text x="56" y="155" fill="#112B47" font-size="17" font-weight="600">TypeScript</text></g><g class="pop" style="--delay:0.440s"><rect x="32" y="173" width="47" height="30" rx="4" fill="#E0EEFA" stroke="#BCD6EF"/>
-      <text x="44" y="194" fill="#405D7A" font-size="17" font-weight="600">AI</text></g><g class="pop" style="--delay:0.550s"><rect x="87" y="173" width="102" height="30" rx="4" fill="#E0EEFA" stroke="#BCD6EF"/>
-      <text x="99" y="194" fill="#405D7A" font-size="17" font-weight="600">Next.js</text></g><g class="pop" style="--delay:0.660s"><rect x="197" y="173" width="102" height="30" rx="4" fill="#E0EEFA" stroke="#BCD6EF"/>
-      <text x="209" y="194" fill="#405D7A" font-size="17" font-weight="600">Privacy</text></g>
+      <text x="56" y="155" fill="#F0F8FF" font-size="17" font-weight="600">TypeScript</text></g><g class="pop" style="--delay:0.440s"><rect x="32" y="173" width="47" height="30" rx="4" fill="#1C344E" stroke="#355773"/>
+      <text x="44" y="194" fill="#B6CDE2" font-size="17" font-weight="600">AI</text></g><g class="pop" style="--delay:0.550s"><rect x="87" y="173" width="102" height="30" rx="4" fill="#1C344E" stroke="#355773"/>
+      <text x="99" y="194" fill="#B6CDE2" font-size="17" font-weight="600">Next.js</text></g><g class="pop" style="--delay:0.660s"><rect x="197" y="173" width="102" height="30" rx="4" fill="#1C344E" stroke="#355773"/>
+      <text x="209" y="194" fill="#B6CDE2" font-size="17" font-weight="600">Privacy</text></g>
 </svg>
