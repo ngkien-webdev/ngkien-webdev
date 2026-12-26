@@ -1,15 +1,17 @@
 {
   "username": "ngkien-webdev",
   "name": "KIÊN",
-  "role": "Web developer building practical apps",
+  "role": "Web developer building AI apps and dashboards",
   "location": "Vietnam",
   "photo": {
     "path": "profile/avatar.jpg",
-    "crop": null
+    "crop": null,
+    "preserveBackground": true,
+    "alt": "Full chibi illustration of Kiên presenting research"
   },
   "about": [
-    { "message": "build: develop Ghép Mảnh, an AI scam investigation app", "date": "2026-12-01" },
-    { "message": "feat: publish the Shadow Wolf guild dashboard", "date": "2026-11-18" },
+    { "message": "build: investigate scam messages with Ghép Mảnh", "date": "2026-12-01" },
+    { "message": "feat: ship the Shadow Wolf guild dashboard", "date": "2026-11-18" },
     { "message": "ship: create a student records dashboard for HUIT", "date": "2026-09-10" },
     { "message": "init: join GitHub", "date": "2022-07-14" }
   ],
@@ -21,7 +23,15 @@
     { "name": "HTML", "icon": "html5" },
     { "name": "CSS", "icon": "css" },
     { "name": "Python", "icon": "python" },
-    { "name": "Flask", "icon": "flask" }
+    { "name": "Flask", "icon": "flask" },
+    { "name": "Tailwind CSS", "icon": "tailwindcss" },
+    { "name": "FastAPI", "icon": "fastapi" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "Supabase", "icon": "supabase" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Vercel", "icon": "vercel" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "GH Actions", "icon": "githubactions" }
   ],
   "projects": [
     {
@@ -54,8 +64,9 @@
     }
   ],
   "links": [
-    { "name": "Instagram", "icon": "instagram", "url": null },
     { "name": "GitHub", "icon": "github", "url": "https://github.com/ngkien-webdev" },
+    { "name": "Facebook", "icon": "facebook", "url": "https://facebook.com/ngkien.webdev" },
+    { "name": "Instagram", "icon": "instagram", "url": null },
     { "name": "LinkedIn", "icon": "linkedin", "url": null },
     { "name": "Email", "icon": "email", "url": null }
   ]

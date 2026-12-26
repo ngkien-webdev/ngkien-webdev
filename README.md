@@ -1,15 +1,15 @@
 <!-- Generated from profile/config.json -->
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg"><img alt="KIÊN | Web developer building practical apps | Vietnam" width="100%" src="profile/cards/header-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg"><img alt="KIÊN | Web developer building AI apps and dashboards | Vietnam | Full chibi illustration of Kiên presenting research" width="100%" src="profile/cards/header-light.svg"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg"><img alt="About | git log: build: develop Ghép Mảnh, an AI scam investigation app (2026-12-01) | feat: publish the Shadow Wolf guild dashboard (2026-11-18) | ship: create a student records dashboard for HUIT (2026-09-10) | init: join GitHub (2022-07-14)" width="100%" src="profile/cards/about-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg"><img alt="About | git log: build: investigate scam messages with Ghép Mảnh (2026-12-01) | feat: ship the Shadow Wolf guild dashboard (2026-11-18) | ship: create a student records dashboard for HUIT (2026-09-10) | init: join GitHub (2022-07-14)" width="100%" src="profile/cards/about-light.svg"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg"><img alt="Stack | TypeScript, JavaScript, React, Next.js, HTML, CSS, Python, Flask" width="100%" src="profile/cards/stack-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg"><img alt="Stack | TypeScript, JavaScript, React, Next.js, HTML, CSS, Python, Flask, Tailwind CSS, FastAPI, PostgreSQL, Supabase, Docker, Vercel, Node.js, GH Actions" width="100%" src="profile/cards/stack-light.svg"></picture>
 </p>
 
 <p align="center">
@@ -36,10 +36,8 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg"><img alt="Instagram | Not configured" width="23%" src="profile/cards/link-1-light.svg"></picture>
-<a href="https://github.com/ngkien-webdev"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg"><img alt="GitHub" width="23%" src="profile/cards/link-2-light.svg"></picture></a>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg"><img alt="LinkedIn | Not configured" width="23%" src="profile/cards/link-3-light.svg"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg"><img alt="Email | Not configured" width="23%" src="profile/cards/link-4-light.svg"></picture>
+<a href="https://github.com/ngkien-webdev"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg"><img alt="GitHub" width="23%" src="profile/cards/link-1-light.svg"></picture></a>
+<a href="https://facebook.com/ngkien.webdev"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg"><img alt="Facebook" width="23%" src="profile/cards/link-2-light.svg"></picture></a>
 </p>
 
 <p align="center">

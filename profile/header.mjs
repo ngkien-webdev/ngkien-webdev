@@ -109,10 +109,11 @@ async function photoShades(photo) {
     image = image.extract({ left, top, width: right - left, height: bottom - top });
   }
 
-  const rgba = await image.resize(photoSize, photoSize, { fit: 'cover', position: photo.crop ? 'centre' : 'attention' })
+  const position = photo.crop || photo.preserveBackground ? 'centre' : 'attention';
+  const rgba = await image.resize(photoSize, photoSize, { fit: 'cover', position })
     .toColourspace('srgb').ensureAlpha().raw().toBuffer();
   const pixels = Array.from({ length: photoSize ** 2 }, (_, index) => rgba.subarray(index * 4, index * 4 + 4));
-  const blank = removeBackground(pixels);
+  const blank = photo.preserveBackground ? pixels.map((pixel) => pixel[3] < 64) : removeBackground(pixels);
   const luminance = pixels.map(([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b);
   const visible = luminance.filter((_, index) => !blank[index]).sort((first, second) => first - second);
   const low = visible[Math.floor(visible.length * 0.04)] ?? 0;

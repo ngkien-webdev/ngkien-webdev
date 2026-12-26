@@ -114,7 +114,7 @@ config.username ||= data.username;
 const sample = data.sample ? ' (sample data)' : '';
 const card = (id, alt, draw, width = 100, url = null) => ({ id, alt, draw, width, url });
 const rows = [
-  [card('header', `${config.name}${config.role ? ' | ' + config.role : ''}${config.location ? ' | ' + config.location : ''}`, (theme) => header(config, theme, theme.mode))],
+  [card('header', [config.name, config.role, config.location, config.photo?.alt].filter(Boolean).join(' | '), (theme) => header(config, theme, theme.mode))],
   [card('about', 'About | git log: ' + config.about.map(({ message, date }) => `${message} (${date})`).join(' | '), (theme) => about(config.about, theme))],
   [card('stack', 'Stack | ' + config.stack.map(({ name }) => name).join(', '), (theme) => stack(config.stack, theme))],
   [
@@ -130,10 +130,14 @@ for (let index = 0; index < config.projects.length; index += 2) {
     card(`project-${index + offset + 1}`, `${item.name} | ${item.description} ${item.language}. ${item.tags.join(', ')}.`, (theme) => project(item, theme), 49, item.url)));
 }
 
-rows.push(config.links.map((item, index) => {
-  const url = item.url ?? (item.icon === 'github' && config.username ? `https://github.com/${config.username}` : null);
-  return card(`link-${index + 1}`, url ? item.name : `${item.name} | Not configured`, (theme) => link({ ...item, url }, theme), 23, url);
-}));
+const activeLinks = config.links.map((item) => ({
+  ...item,
+  url: item.url ?? (item.icon === 'github' && config.username ? `https://github.com/${config.username}` : null),
+})).filter(({ url }) => url);
+for (let index = 0; index < activeLinks.length; index += 4) {
+  rows.push(activeLinks.slice(index, index + 4).map((item, offset) =>
+    card(`link-${index + offset + 1}`, item.name, (theme) => link(item, theme), 23, item.url)));
+}
 rows.push([card('footer', 'git push origin main | Everything up-to-date', footer)]);
 
 await mkdir(cards, { recursive: true });
