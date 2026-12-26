@@ -5,10 +5,6 @@
 </p>
 
 <p align="center">
-<a href="https://ngkien-webdev.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/portfolio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/portfolio-light.svg"><img alt="Xem portfolio" width="49%" src="profile/cards/portfolio-light.svg"></picture></a>
-</p>
-
-<p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg"><img alt="Giới thiệu | git log: build: phát triển Ghép Mảnh để điều tra lừa đảo (2026-12-01) | feat: ra mắt bảng xếp hạng bang hội Shadow Wolf (2026-11-18) | ship: tạo trang duyệt hồ sơ sinh viên HUIT (2026-09-10) | init: tham gia GitHub (2022-07-14)" width="100%" src="profile/cards/about-light.svg"></picture>
 </p>
 
