@@ -1,7 +1,7 @@
 <!-- Generated from profile/config.json -->
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg"><img alt="KIÊN | Web developer building AI apps and dashboards | Vietnam | Full chibi illustration of Kiên presenting research" width="100%" src="profile/cards/header-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg"><img alt="Ngọc Kiên | Web developer building AI apps and dashboards | Vietnam | Blue pixel art showing Ngọc Kiên presenting to an audience beside a projection screen" width="100%" src="profile/cards/header-light.svg"></picture>
 </p>
 
 <p align="center">

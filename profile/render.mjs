@@ -16,6 +16,7 @@ const themes = {
     mode: 'dark', card: '#0C1A2B', border: '#284865', text: '#EAF5FF', secondary: '#A5BDD4',
     levels: ['#152942', '#1E4266', '#286CA1', '#399BDD', '#8BD6FF'], accent: '#8BD6FF',
     portrait: ['#B5E8FF', '#80CFFF', '#53B5F4', '#3095D8', '#2175B5', '#1A5B92', '#174775'],
+    scenePortrait: ['#102A44', '#19446C', '#206294', '#2A84BC', '#4CA9DC', '#80CCF2', '#C0EAFF'],
   },
 };
 

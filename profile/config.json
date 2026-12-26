@@ -1,13 +1,14 @@
 {
   "username": "ngkien-webdev",
-  "name": "KIÊN",
+  "name": "Ngọc Kiên",
   "role": "Web developer building AI apps and dashboards",
   "location": "Vietnam",
   "photo": {
     "path": "profile/avatar.jpg",
     "crop": null,
     "preserveBackground": true,
-    "alt": "Full chibi illustration of Kiên presenting research"
+    "gridSize": 64,
+    "alt": "Blue pixel art showing Ngọc Kiên presenting to an audience beside a projection screen"
   },
   "about": [
     { "message": "build: investigate scam messages with Ghép Mảnh", "date": "2026-12-01" },

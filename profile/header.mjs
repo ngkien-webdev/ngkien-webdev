@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const photoSize = 40;
+const defaultPhotoSize = 40;
 const pixelFont = {
   A: '0E11111F111111', B: '1E11111E11111E', C: '0F10101010100F',
   D: '1E11111111111E', E: '1F10101E10101F', F: '1F10101E101010',
@@ -45,7 +45,7 @@ function shadeForPlaceholder(x, y) {
   return Math.min(5, 1 + Math.floor((x + y * 0.52) / 10));
 }
 
-function removeBackground(pixels) {
+function removeBackground(pixels, photoSize) {
   const edge = [];
   const blank = new Uint8Array(pixels.length);
   for (let index = 0; index < pixels.length; index++) {
@@ -87,10 +87,11 @@ function removeBackground(pixels) {
   return blank;
 }
 
-async function photoShades(photo) {
+async function photoShades(photo, photoSize) {
   if (!photo?.path) {
-    return Array.from({ length: photoSize ** 2 }, (_, index) =>
-      shadeForPlaceholder(index % photoSize, Math.floor(index / photoSize)));
+    const scale = defaultPhotoSize / photoSize;
+    return Array.from({ length: photoSize ** 2 }, (_, index) => shadeForPlaceholder(
+      (index % photoSize) * scale, Math.floor(index / photoSize) * scale));
   }
 
   const path = isAbsolute(photo.path) ? photo.path : resolve(root, photo.path);
@@ -110,10 +111,11 @@ async function photoShades(photo) {
   }
 
   const position = photo.crop || photo.preserveBackground ? 'centre' : 'attention';
-  const rgba = await image.resize(photoSize, photoSize, { fit: 'cover', position })
-    .toColourspace('srgb').ensureAlpha().raw().toBuffer();
+  image = image.resize(photoSize, photoSize, { fit: 'cover', position });
+  if (photo.preserveBackground) image = image.sharpen({ sigma: 0.75, m1: 0.6, m2: 1.15 });
+  const rgba = await image.toColourspace('srgb').ensureAlpha().raw().toBuffer();
   const pixels = Array.from({ length: photoSize ** 2 }, (_, index) => rgba.subarray(index * 4, index * 4 + 4));
-  const blank = photo.preserveBackground ? pixels.map((pixel) => pixel[3] < 64) : removeBackground(pixels);
+  const blank = photo.preserveBackground ? pixels.map((pixel) => pixel[3] < 64) : removeBackground(pixels, photoSize);
   const luminance = pixels.map(([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b);
   const visible = luminance.filter((_, index) => !blank[index]).sort((first, second) => first - second);
   const low = visible[Math.floor(visible.length * 0.04)] ?? 0;
@@ -124,18 +126,29 @@ async function photoShades(photo) {
 }
 
 function nameCells(name) {
-  const characters = (name.trim().toUpperCase().replace(/Đ/g, 'D')
-    .normalize('NFD').match(/\P{M}\p{M}*/gu) ?? []).slice(0, 8);
-  return new Set(characters.flatMap((character, index) => {
+  const characters = name.trim().replace(/\s+/gu, ' ').toUpperCase().replace(/Đ/g, 'D')
+    .normalize('NFD').match(/\P{M}\p{M}*/gu) ?? [];
+  let offset = 1;
+  let letters = 0;
+  const cells = new Set();
+  for (const character of characters) {
+    if (character === ' ') {
+      offset += 3;
+      continue;
+    }
+    if (letters === 8) break;
     const [letter, ...marks] = Array.from(character);
     const rows = (pixelFont[letter] ?? pixelFont['?']).match(/../g);
     const pixels = rows.flatMap((row, y) => Array.from({ length: 5 }, (_, x) => (
       parseInt(row, 16) & (16 >> x) ? [x, y + 2] : null
     )).filter(Boolean));
-    const offset = index * 6 + 1;
-    return [...pixels, ...marks.flatMap((mark) => accents[mark] ?? [])]
-      .map(([x, y]) => `${x + offset},${y}`);
-  }));
+    for (const [x, y] of [...pixels, ...marks.flatMap((mark) => accents[mark] ?? [])]) {
+      cells.add(`${x + offset},${y}`);
+    }
+    offset += 6;
+    letters++;
+  }
+  return cells;
 }
 
 function wrapRole(role, maximum) {
@@ -187,7 +200,18 @@ const css = `
 
 export async function header(config, theme) {
   const { name, role = '', location, username, photo } = config;
-  const shades = await photoShades(photo);
+  const photoSize = photo?.gridSize ?? defaultPhotoSize;
+  if (!Number.isInteger(photoSize) || photoSize < 16 || photoSize > 80) {
+    throw new Error('photo.gridSize must be a whole number from 16 to 80.');
+  }
+  const photoFrame = 376;
+  const step = photoFrame / photoSize;
+  const square = (step * 0.89).toFixed(2);
+  const radius = (step * 0.14).toFixed(2);
+  const photoX = 27;
+  const photoY = 22;
+  const shades = await photoShades(photo, photoSize);
+  const palette = photo?.preserveBackground && theme.scenePortrait ? theme.scenePortrait : theme.portrait;
   const matches = nameCells(name);
   const portrait = [];
   const graph = [];
@@ -200,16 +224,18 @@ export async function header(config, theme) {
     if (shade < 0) continue;
     const x = index % photoSize;
     const y = Math.floor(index / photoSize);
-    const delay = (x * 0.013 + y * 0.012).toFixed(3);
-    portrait.push(`<rect class="portrait-pixel" style="--delay:${delay}s" x="${34 + x * 9}" y="${30 + y * 9}" width="7.2" height="7.2" rx="1.4" fill="${theme.portrait[shade]}"/>`);
+    const delay = ((x * 0.52 + y * 0.48) / (photoSize - 1)).toFixed(3);
+    const pixelX = (photoX + x * step).toFixed(2);
+    const pixelY = (photoY + y * step).toFixed(2);
+    portrait.push(`<rect class="portrait-pixel" style="--delay:${delay}s" x="${pixelX}" y="${pixelY}" width="${square}" height="${square}" rx="${radius}" fill="${palette[shade]}"/>`);
   }
 
   for (let y = 0; y < 11; y++) {
-    for (let x = 0; x < 49; x++) {
+    for (let x = 0; x < 53; x++) {
       seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
       const choice = seed % 31;
       const level = choice < 16 ? 0 : choice < 22 ? 1 : choice < 26 ? 2 : choice < 30 ? 3 : 4;
-      const attributes = `x="${448 + x * 16}" y="${71 + y * 16}" width="13" height="13" rx="2"`;
+      const attributes = `x="${448 + x * 14.75}" y="${71 + y * 16}" width="12.8" height="13" rx="2"`;
       graph.push(`<rect ${attributes} fill="${theme.levels[level]}"/>`);
       if (matches.has(`${x},${y}`)) {
         const delay = (x * 0.024 + y * 0.015).toFixed(3);
@@ -235,8 +261,8 @@ export async function header(config, theme) {
 
   const body = `
     <defs>
-      <pattern id="portrait-grid" patternUnits="userSpaceOnUse" x="34" y="30" width="9" height="9">
-        <rect width="7.2" height="7.2" rx="1.4" fill="${theme.levels[0]}"/>
+      <pattern id="portrait-grid" patternUnits="userSpaceOnUse" x="${photoX}" y="${photoY}" width="${step}" height="${step}">
+        <rect width="${square}" height="${square}" rx="${radius}" fill="${theme.levels[0]}"/>
       </pattern>
       <clipPath id="name-mask">${clip.join('')}</clipPath>
       <linearGradient id="name-shine">
@@ -245,7 +271,7 @@ export async function header(config, theme) {
         <stop offset="1" stop-color="#fff" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <rect x="34" y="30" width="360" height="360" fill="url(#portrait-grid)"/>
+    <rect x="${photoX}" y="${photoY}" width="${photoFrame}" height="${photoFrame}" fill="url(#portrait-grid)"/>
     ${portrait.join('')}
     <path d="M420 30V390 M448 262H1229" fill="none" stroke="${theme.border}"/>
     <g class="name-graph" opacity=".18">${graph.join('')}</g>
