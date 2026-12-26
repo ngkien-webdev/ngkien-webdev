@@ -108,7 +108,7 @@ export function languages(data, theme) {
   const shares = languageShares(data.languages);
   const palette = theme.mode === 'dark'
     ? ['#53CCFF', '#5485F5', '#87E3F8', '#9AA9FD', '#239DBA', '#C6E5FC', '#B492F2']
-    : ['#008CC6', '#315DCD', '#72C5E6', '#838FDE', '#14889A', '#ADD9F4', '#8659B4'];
+    : ['#5FCCFF', '#6996F5', '#9DE8FA', '#A8B4FF', '#3DAFC6', '#D0EAFF', '#BFA8F1'];
   const body = [heading('Languages', width, theme, data.sample)];
   const grid = shares.flatMap((share, index) => Array(share.cells).fill(palette[index]));
 

@@ -8,13 +8,14 @@ import { about, stack, projectsHeading, project, link, footer, escapeXml } from 
 
 const themes = {
   light: {
-    mode: 'light', card: '#F1F8FF', border: '#BCD6EF', text: '#112B47', secondary: '#405D7A',
-    levels: ['#E0EEFA', '#B8DEFA', '#76BFF1', '#228BD1', '#075487'], accent: '#075C96',
-    portrait: ['#06365D', '#0D4F83', '#176DA9', '#2C8FC9', '#55AAE2', '#82C4ED', '#B5E2FA'],
+    mode: 'light', card: '#13253B', cardGlow: '#1C3550', border: '#355773', text: '#F0F8FF', secondary: '#B6CDE2',
+    levels: ['#1C344E', '#285678', '#367DA9', '#4EA6D8', '#9CDDFF'], accent: '#9CDDFF',
+    portrait: ['#ABDFFF', '#7EC8F3', '#51AFE5', '#368FC5', '#2474AA', '#1B5B8B', '#174877'],
+    scenePortrait: ['#112740', '#194870', '#206B9C', '#3290C2', '#58B5E1', '#91D3F4', '#D0EEFF'],
   },
   dark: {
-    mode: 'dark', card: '#0C1A2B', border: '#284865', text: '#EAF5FF', secondary: '#A5BDD4',
-    levels: ['#152942', '#1E4266', '#286CA1', '#399BDD', '#8BD6FF'], accent: '#8BD6FF',
+    mode: 'dark', card: '#0C192A', cardGlow: '#142840', border: '#294660', text: '#EAF5FF', secondary: '#A7C1D9',
+    levels: ['#172B43', '#214768', '#2C719F', '#459ED2', '#90D8FF'], accent: '#90D8FF',
     portrait: ['#B5E8FF', '#80CFFF', '#53B5F4', '#3095D8', '#2175B5', '#1A5B92', '#174775'],
     scenePortrait: ['#102A44', '#19446C', '#206294', '#2A84BC', '#4CA9DC', '#80CCF2', '#C0EAFF'],
   },
@@ -80,7 +81,13 @@ text{font-family:ProfileMono,'JetBrains Mono',monospace}
 ${css}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 ]]></style>
-<rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="17" fill="${theme.card}" stroke="${theme.border}" stroke-width="2"/>
+<defs>
+  <radialGradient id="card-surface" cx="68%" cy="0%" r="96%">
+    <stop stop-color="${theme.cardGlow}"/>
+    <stop offset="1" stop-color="${theme.card}"/>
+  </radialGradient>
+</defs>
+<rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="20" fill="url(#card-surface)" stroke="${theme.border}" stroke-width="2"/>
 ${body}
 </svg>\n`.replace(/[ \t]+$/gmu, '');
 }

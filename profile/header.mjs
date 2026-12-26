@@ -180,7 +180,7 @@ const css = `
   }
   @keyframes graph-settle{
     0%,99%,100%{opacity:.72}
-    18%,87%{opacity:.18}
+    18%,87%{opacity:.12}
   }
   @keyframes name-build{
     0%,7%,96%,100%{opacity:0;transform:scale(.26)}
@@ -239,7 +239,7 @@ export async function header(config, theme) {
       graph.push(`<rect ${attributes} fill="${theme.levels[level]}"/>`);
       if (matches.has(`${x},${y}`)) {
         const delay = (x * 0.024 + y * 0.015).toFixed(3);
-        letters.push(`<rect ${attributes} class="name-pixel" style="--delay:${delay}s" fill="${theme.accent}"/>`);
+        letters.push(`<rect ${attributes} class="name-pixel" style="--delay:${delay}s" fill="url(#name-ink)"/>`);
         clip.push(`<rect ${attributes}/>`);
       }
     }
@@ -265,16 +265,22 @@ export async function header(config, theme) {
         <rect width="${square}" height="${square}" rx="${radius}" fill="${theme.levels[0]}"/>
       </pattern>
       <clipPath id="name-mask">${clip.join('')}</clipPath>
+      <linearGradient id="name-ink" gradientUnits="userSpaceOnUse" x1="448" y1="0" x2="1228" y2="0">
+        <stop stop-color="#63BFFE"/>
+        <stop offset=".58" stop-color="${theme.accent}"/>
+        <stop offset="1" stop-color="#C5ECFF"/>
+      </linearGradient>
       <linearGradient id="name-shine">
         <stop stop-color="#fff" stop-opacity="0"/>
         <stop offset=".5" stop-color="#fff" stop-opacity=".52"/>
         <stop offset="1" stop-color="#fff" stop-opacity="0"/>
       </linearGradient>
     </defs>
+    <rect x="${photoX - 4}" y="${photoY - 4}" width="${photoFrame + 7}" height="${photoFrame + 7}" rx="9" fill="${theme.card}" stroke="${theme.border}" stroke-width="2"/>
     <rect x="${photoX}" y="${photoY}" width="${photoFrame}" height="${photoFrame}" fill="url(#portrait-grid)"/>
     ${portrait.join('')}
     <path d="M420 30V390 M448 262H1229" fill="none" stroke="${theme.border}"/>
-    <g class="name-graph" opacity=".18">${graph.join('')}</g>
+    <g class="name-graph" opacity=".12">${graph.join('')}</g>
     <g aria-label="${escape(name)}">${letters.join('')}</g>
     <g clip-path="url(#name-mask)">
       <rect class="name-glow" x="312" y="71" width="150" height="176" opacity="0" fill="url(#name-shine)"/>
