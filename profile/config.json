@@ -1,0 +1,62 @@
+{
+  "username": "ngkien-webdev",
+  "name": "KIÊN",
+  "role": "Web developer building practical apps",
+  "location": "Vietnam",
+  "photo": {
+    "path": "profile/avatar.jpg",
+    "crop": null
+  },
+  "about": [
+    { "message": "build: develop Ghép Mảnh, an AI scam investigation app", "date": "2026-12-01" },
+    { "message": "feat: publish the Shadow Wolf guild dashboard", "date": "2026-11-18" },
+    { "message": "ship: create a student records dashboard for HUIT", "date": "2026-09-10" },
+    { "message": "init: join GitHub", "date": "2022-07-14" }
+  ],
+  "stack": [
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "HTML", "icon": "html5" },
+    { "name": "CSS", "icon": "css" },
+    { "name": "Python", "icon": "python" },
+    { "name": "Flask", "icon": "flask" }
+  ],
+  "projects": [
+    {
+      "name": "momoapp",
+      "url": "https://github.com/ngkien-webdev/momoapp",
+      "description": "Ghép Mảnh investigates financial scam messages in Vietnam.",
+      "language": "TypeScript",
+      "tags": ["AI", "Next.js", "Privacy"]
+    },
+    {
+      "name": "Shadow-Wolf",
+      "url": "https://github.com/ngkien-webdev/Shadow-Wolf",
+      "description": "A guild dashboard for rankings and roster management.",
+      "language": "HTML",
+      "tags": ["Dashboard", "Gaming"]
+    },
+    {
+      "name": "quan-tri-huit",
+      "url": "https://github.com/ngkien-webdev/quan-tri-huit",
+      "description": "A dashboard for reviewing student record submissions at HUIT.",
+      "language": "HTML",
+      "tags": ["Dashboard", "Education"]
+    },
+    {
+      "name": "dynamic-qr-server",
+      "url": "https://github.com/ngkien-webdev/dynamic-qr-server",
+      "description": "A lightweight Flask server for dynamic QR codes.",
+      "language": "Python",
+      "tags": ["Flask", "QR"]
+    }
+  ],
+  "links": [
+    { "name": "Instagram", "icon": "instagram", "url": null },
+    { "name": "GitHub", "icon": "github", "url": "https://github.com/ngkien-webdev" },
+    { "name": "LinkedIn", "icon": "linkedin", "url": null },
+    { "name": "Email", "icon": "email", "url": null }
+  ]
+}
