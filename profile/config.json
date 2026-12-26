@@ -3,10 +3,6 @@
   "name": "Ngọc Kiên",
   "role": "Lập trình web · Ứng dụng AI và dashboard",
   "location": "Việt Nam",
-  "portfolio": {
-    "label": "Xem portfolio",
-    "url": "https://ngkien-webdev.github.io/"
-  },
   "photo": {
     "path": "profile/avatar.jpg",
     "crop": null,
